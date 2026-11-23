@@ -1,0 +1,14 @@
+Options -Indexes
+
+# Allow PHP files to be executed
+<FilesMatch "\.(php)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Block direct browser access to config & auth via URL
+# (PHP require_once still works — this only blocks HTTP requests)
+<FilesMatch "^(db\.php|session\.php|_cors\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
